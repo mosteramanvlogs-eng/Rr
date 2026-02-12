@@ -95,6 +95,7 @@ font-weight:bold;
 <p>🔐 Hint: R ❤️ D</p>
 <input type="password" id="pass" placeholder="Enter password">
 <button onclick="openPage()">Open</button>
+<p id="errorMsg" style="color:#ffdede;margin-top:10px;"></p>
 </div>
 
 <div class="card" id="main">
@@ -145,16 +146,25 @@ allowfullscreen>
 
 <script>
 
+let attempts = 0;
+
 function openPage(){
 let password=document.getElementById("pass").value;
 
-if(password==="rajdeep"){
+if(password.toLowerCase()==="rajdeep"){
 document.getElementById("lock").style.display="none";
 document.getElementById("main").style.display="block";
 typeEffect();
 createHearts();
 }else{
-alert("This page is not for you ❤️ It is special for someone.");
+attempts++;
+document.getElementById("errorMsg").innerText="Wrong Password ❤️ Attempt "+attempts+"/3";
+
+if(attempts>=3){
+document.getElementById("pass").disabled=true;
+document.querySelector("button").disabled=true;
+document.getElementById("errorMsg").innerText="Too many wrong attempts. Access Locked ❤️";
+}
 }
 }
 
@@ -162,7 +172,6 @@ function typeEffect(){
 let text="I Love You Ananya ❤️";
 let i=0;
 let speed=100;
-
 function typing(){
 if(i<text.length){
 document.getElementById("loveText").innerHTML+=text.charAt(i);
@@ -192,4 +201,4 @@ setTimeout(()=>{heart.remove();},6000);
 </script>
 
 </body>
-</html>
+</html>ĺ
